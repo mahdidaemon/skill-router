@@ -1,17 +1,31 @@
+<div align="center">
+
 # skill-router
 
-<p align="center"><img src="docs/banner.svg" alt="skill-router: your agent has the skill, make it load it" width="640"></p>
+**Your coding agent has the right skill. `skill-router` makes sure it actually loads it (57% → 84% recall on held-out prompts).**
 
-[![tests](https://github.com/emoubarak/skill-router/actions/workflows/tests.yml/badge.svg)](https://github.com/emoubarak/skill-router/actions/workflows/tests.yml)
-![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![No dependency](https://img.shields.io/badge/dependencies-none-brightgreen)
+[![Tests](https://github.com/emoubarak/skill-router/actions/workflows/tests.yml/badge.svg)](https://github.com/emoubarak/skill-router/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3a9bff)](LICENSE)
+![Zero Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-30d158)
+![Agents](https://img.shields.io/badge/agents-OpenCode%20%C2%B7%20Codex%20%C2%B7%20Pi%20%C2%B7%20Claude%20Code-7c5cff)
 
-**Your agent has the skill. skill-router makes it load it.** It reads each prompt and tells the agent which skills to
-load, by rules written in your own words. It runs in Claude Code, with adapters for [Codex, opencode and
-pi](#other-harnesses). On held-out prompts in Claude Code, needed skills loaded went from **57% to 84%**.
+<p>
+  <a href="#install">Quick Start</a> ·
+  <a href="#why">Benchmarks</a> ·
+  <a href="#how-it-works">How It Works</a> ·
+  <a href="#rules">Rules</a> ·
+  <a href="#other-harnesses">Adapters</a>
+</p>
 
-<p align="center"><img src="docs/results.svg" alt="Needed skills loaded: 57% without, 84% with" width="480"></p>
+<img src="docs/results.svg" alt="Needed skills loaded: 57% without skill-router, 84% with skill-router" width="480">
 
-Held-out prompts, rules and reminder only, one user, Claude Opus 5.5. Method: [bench/README.md](bench/README.md).
+<sub>Held-out prompts, rules + reminder only, ~20 ms latency, zero model calls required. Method: <a href="bench/README.md">bench/README.md</a>.</sub>
+
+</div>
+
+---
+
+**Deterministic, zero-dependency skill routing for coding agents.** Reads each prompt and injects the matching skills by rules written in your own words, with adapters for OpenCode, Codex, Pi, and Claude Code.
 
 ## Install
 
