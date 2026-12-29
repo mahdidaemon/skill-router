@@ -4,7 +4,7 @@
 
 **Your coding agent has the right skill. `skill-router` makes sure it actually loads it (57% → 84% recall on held-out prompts).**
 
-[![Tests](https://github.com/emoubarak/skill-router/actions/workflows/tests.yml/badge.svg)](https://github.com/emoubarak/skill-router/actions/workflows/tests.yml)
+[![Tests](https://github.com/mahdidaemon/skill-router/actions/workflows/tests.yml/badge.svg)](https://github.com/mahdidaemon/skill-router/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3a9bff)](LICENSE)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-30d158)
 ![Agents](https://img.shields.io/badge/agents-OpenCode%20%C2%B7%20Codex%20%C2%B7%20Pi%20%C2%B7%20Claude%20Code-7c5cff)
@@ -142,7 +142,7 @@ a password is never sent.
 | `custom` | `base_url`, `model`, `key_env` | any OpenAI-compatible endpoint |
 | `command` | `command = ["..."]` | any agent CLI, prompt on stdin |
 
-To pick the model a task goes to, see [model-router](https://github.com/emoubarak/model-router).
+To pick the model a task goes to, see [model-router](https://github.com/mahdidaemon/model-router).
 
 ## Use
 
