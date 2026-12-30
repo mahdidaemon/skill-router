@@ -1,38 +1,34 @@
 <div align="center">
 
+<img src="docs/hero.webp" alt="An AI agent sends a prompt to a wall of twelve tools, and only the two it needs light up." width="100%">
+
 # skill-router
 
-**Your coding agent has the right skill. `skill-router` makes sure it actually loads it (57% → 84% recall on held-out prompts).**
+**Your coding agent has the right skill. This makes sure it loads it.**
 
 [![Tests](https://github.com/mahdidaemon/skill-router/actions/workflows/tests.yml/badge.svg)](https://github.com/mahdidaemon/skill-router/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3a9bff)](LICENSE)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-30d158)
 ![Agents](https://img.shields.io/badge/agents-OpenCode%20%C2%B7%20Codex%20%C2%B7%20Pi%20%C2%B7%20Claude%20Code-7c5cff)
 
-<p>
-  <a href="#install">Quick Start</a> ·
-  <a href="#why">Benchmarks</a> ·
-  <a href="#how-it-works">How It Works</a> ·
-  <a href="#rules">Rules</a> ·
-  <a href="#other-harnesses">Adapters</a>
-</p>
-
-<img src="docs/results.svg" alt="Needed skills loaded: 57% without skill-router, 84% with skill-router" width="480">
-
-<sub>Held-out prompts, rules + reminder only, ~20 ms latency, zero model calls required. Method: <a href="bench/README.md">bench/README.md</a>.</sub>
+[Install](#install) · [Results](#why) · [How it works](#how-it-works) · [Rules](#rules) · [Other agents](#other-harnesses)
 
 </div>
 
----
+With a hundred skills installed, an agent forgets the one you need. skill-router reads each prompt and names the skills that fit, by rules written in **your own words**.
 
-**Deterministic, zero-dependency skill routing for coding agents.** Reads each prompt and injects the matching skills by rules written in your own words, with adapters for OpenCode, Codex, Pi, and Claude Code.
+| | |
+|---|---|
+| **57% to 84%** | Needed skills loaded in Claude Code, on my own prompts, kept out of the tuning. |
+| **About 20 ms** | Added per prompt, for about 150 tokens. |
+| **No model call** | Python standard library only. Nothing leaves your machine unless you turn on the optional filter. |
 
 ## Install
 
 In Claude Code:
 
 ```
-/plugin marketplace add emoubarak/skill-router
+/plugin marketplace add mahdidaemon/skill-router
 /plugin install skill-router@skill-router
 ```
 
@@ -58,6 +54,8 @@ against my real setup, Claude loaded only **57%** of the skills a request needed
 loaded the browser skill and skipped the SEO skill, whose description contains that exact phrase.
 
 skill-router is a `UserPromptSubmit` hook plus the bench that measures it:
+
+<p align="center"><img src="docs/results.svg" alt="Needed skills loaded: 57% without skill-router, 84% with skill-router" width="480"></p>
 
 | Held-out prompts (77 needing skills, 40 needing none, 2 passes) | Without | With skill-router |
 |---|---|---|
@@ -200,6 +198,9 @@ skill"). Run it weekly; with `--gold` it also re-scores the rules so an edit tha
 
 ## What did not help
 
+<details>
+<summary>Three things I tried first</summary>
+
 - **Hiding skills** (`skillOverrides: name-only` on 17 overlapping third-party skills): same recall, more noise on
   prompts that need no skill.
 - **Renaming skills**: names were already explicit; with the router you no longer need to remember them.
@@ -210,6 +211,8 @@ skill"). Run it weekly; with `--gold` it also re-scores the rules so an edit tha
 Also found on the way: a `description:` spanning several lines with a `: ` inside is not valid YAML, and Claude Code
 silently falls back to the skill's title. Quote it or use `>-`.
 
+</details>
+
 ## Scope
 
 - Owns the skill rules hook, its suggestion log, the bench and the weekly review.
@@ -219,6 +222,9 @@ silently falls back to the skill's title. Quote it or use `>-`.
 
 ## Data sources
 
+<details>
+<summary>Where each piece of data comes from</summary>
+
 Links checked 2026-12-24.
 
 - Each prompt and its directory: the official [UserPromptSubmit hook](https://code.claude.com/docs/en/hooks) input, processed locally.
@@ -227,6 +233,8 @@ Links checked 2026-12-24.
 - Installed skills: local `skills/` folders.
 - History (`extract.py`, `review.py`): local transcripts under `~/.claude/projects`.
 - Bench: [`claude -p`](https://code.claude.com/docs/en/headless), which sends the replayed prompts to the model.
+
+</details>
 
 ## Tests
 
