@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.webp" alt="A prompt is linked to a wall of twelve tools, and only the two it needs light up." width="100%">
+<img src="docs/hero.webp" alt="Your agent has 100 skills, load the right two: the words search console and ticket in a prompt light up the seo and create-issue skills." width="100%">
 
 # skill-router
 
