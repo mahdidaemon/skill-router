@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.webp" alt="An AI agent sends a prompt to a wall of twelve tools, and only the two it needs light up." width="100%">
+<img src="docs/hero.webp" alt="A prompt is linked to a wall of twelve tools, and only the two it needs light up." width="100%">
 
 # skill-router
 
