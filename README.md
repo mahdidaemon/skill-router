@@ -17,6 +17,8 @@
 
 With a hundred skills installed, an agent forgets the one you need. skill-router reads each prompt and names the skills that fit, by rules written in **your own words**.
 
+> **Fewer than about 20 skills? You probably don't need this.** Delete the ones your model no longer needs first. I went from 52 to 10 and turned the router off: [what I deleted, and why](https://moubarak.dev/harness/). The 20 is a rule of thumb; the numbers below were measured with 80 to 95 skills per session.
+
 | | |
 |---|---|
 | **57% to 84%** | Needed skills loaded in Claude Code, on my own prompts, kept out of the tuning. |
